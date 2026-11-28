@@ -490,9 +490,25 @@ biasa karena aplikasi tetap berjalan normal.
 | Run | Commit | Event | Status | Durasi |
 | ---: | :--- | :--- | :--- | ---: |
 | `46174423877` | `34e7ef4` | push | success | 420 detik |
+| `46176094375` | `03e1770` | push | success | 356 detik |
 
-Run ini mencakup seluruh step, termasuk build APK dan AAB. Tautan:
+Run pertama mencakup seluruh step, termasuk build APK dan AAB. Tautan:
 <https://github.com/RizkiHadiono/244107020198-mobile-course/actions/runs/46174423877>
+
+Run kedua adalah commit yang memuat laporan ini, dan seluruh step-nya juga
+berstatus success, termasuk build APK dan AAB. Tautan:
+<https://github.com/RizkiHadiono/244107020198-mobile-course/actions/runs/46176094375>
+
+Run untuk commit dokumentasi berikutnya tidak didaftarkan satu per satu, karena
+setiap penambahan daftar akan menghasilkan commit baru dan memicu run
+berikutnya. Daftar terbaru selalu dapat dilihat di tab Actions. Yang penting
+bukan jumlah run, melainkan bahwa kode yang sama tetap lulus gate yang sama
+pada setiap commit.
+
+Satu hal yang perlu dicatat: run untuk commit `7c68107` berstatus `cancelled`,
+bukan `failure`. Workflow memakai `cancel-in-progress: true`, sehingga run yang
+lebih lama pada cabang yang sama dihentikan saat commit berikutnya di-push.
+Status itu bukan tanda kegagalan, dan bukan pula tanda lulus.
 
 ---
 
