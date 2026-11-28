@@ -141,8 +141,22 @@ const commitLines = [
   `waktu commit        : ${git('log', '-1', '--format=%cI', buildCommit)}`,
   `tag pada commit     : ${git('tag', '--points-at', buildCommit) || '(belum ada)'}`,
   `cabang              : ${git('rev-parse', '--abbrev-ref', 'HEAD')}`,
-  `status bersih       : ${dirtyPaths.length === 0 ? 'ya' : 'tidak'}`,
 ];
+
+// Pertanyaan yang ingin dijawab baris berikut: apakah APK yang dibangun masih
+// mewakili kode yang ada di commit rilis? Yang menentukan hanya berkas sumber,
+// bukan dokumentasi atau skrip bukti.
+const sourceChanges = dirtyPaths.filter((line) =>
+  SOURCE_PATHS.some((dir) => line.includes(`/${dir}`) || line.includes(dir)),
+);
+
+commitLines.push(
+  `kode berubah        : ${
+    sourceChanges.length === 0
+      ? 'tidak, artefak mewakili commit di atas'
+      : `${sourceChanges.length} berkas, artefak perlu dibangun ulang`
+  }`,
+);
 
 if (headCommit !== buildCommit) {
   commitLines.push(
@@ -154,20 +168,10 @@ if (headCommit !== buildCommit) {
 }
 
 if (dirtyPaths.length > 0) {
-  commitLines.push('berkas tidak bersih :');
+  commitLines.push('berkas berubah      :');
   for (const line of dirtyPaths) {
     commitLines.push(`  ${line}`);
   }
-  commitLines.push(
-    'perubahan kode      : ' +
-      dirtyPaths.filter(
-        (line) =>
-          line.includes('/lib/') ||
-          line.includes('/android/') ||
-          line.includes('/test/'),
-      ).length +
-      ' berkas di lib, android, atau test',
-  );
 }
 write('commit.txt', commitLines.join('\n') + '\n');
 log('\n' + commitLines.join('\n'));

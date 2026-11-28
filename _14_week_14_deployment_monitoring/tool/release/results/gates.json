@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "name": "format",
+    "command": "dart format --output=none --set-exit-if-changed .",
+    "exitCode": 0,
+    "durationSeconds": 4.3
+  },
+  {
+    "name": "analyze",
+    "command": "flutter analyze --fatal-infos",
+    "exitCode": 0,
+    "durationSeconds": 111.9
+  },
+  {
+    "name": "test",
+    "command": "flutter test",
+    "exitCode": 0,
+    "durationSeconds": 31.1
+  }
+]

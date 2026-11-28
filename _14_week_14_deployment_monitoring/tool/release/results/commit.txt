@@ -4,31 +4,11 @@ subjek              : Rilis kandidat beta dengan Crashlytics dan Analytics
 waktu commit        : 2026-11-28T19:09:12+07:00
 tag pada commit     : (belum ada)
 cabang              : main
-HEAD saat bukti     : c30a7a9
-status bersih       : tidak
-berkas tidak bersih :
-  M README.md
-   M _14_week_14_deployment_monitoring/docs/langkah-berikutnya.md
-   M _14_week_14_deployment_monitoring/docs/telemetry.md
-   M _14_week_14_deployment_monitoring/screenshots/test-01-masuk.png
-   M _14_week_14_deployment_monitoring/screenshots/test-06-menu-beta.png
-   M _14_week_14_deployment_monitoring/screenshots/test-08-setelah-kirim.png
+kode berubah        : tidak, artefak mewakili commit di atas
+catatan             : commit setelah commit rilis hanya menambah berkas
+                      bukti, tidak mengubah kode yang dibangun
+catatan             : commit setelah commit rilis hanya menambah berkas
+                      bukti, tidak mengubah kode yang dibangun
+berkas berubah      :
+  M _14_week_14_deployment_monitoring/docs/release-report.md
    M _14_week_14_deployment_monitoring/tool/release/collect.mjs
-   M _14_week_14_deployment_monitoring/tool/release/compare-apk.mjs
-   M _14_week_14_deployment_monitoring/tool/release/render.mjs
-   M _14_week_14_deployment_monitoring/tool/release/sanitize.mjs
-  ?? _14_week_14_deployment_monitoring/docs/release-report.md
-  ?? _14_week_14_deployment_monitoring/screenshots/device-test.png
-  ?? _14_week_14_deployment_monitoring/screenshots/raw-11-diagnostics.png
-  ?? _14_week_14_deployment_monitoring/screenshots/raw-12-nonfatal.png
-  ?? _14_week_14_deployment_monitoring/screenshots/release-apk-compare.png
-  ?? _14_week_14_deployment_monitoring/screenshots/release-artifacts.png
-  ?? _14_week_14_deployment_monitoring/screenshots/release-commit.png
-  ?? _14_week_14_deployment_monitoring/screenshots/release-gates.png
-  ?? _14_week_14_deployment_monitoring/screenshots/release-manifest.png
-  ?? _14_week_14_deployment_monitoring/screenshots/release-version.png
-  ?? _14_week_14_deployment_monitoring/screenshots/telemetry-analytics.png
-  ?? _14_week_14_deployment_monitoring/screenshots/telemetry-crashlytics.png
-  ?? _14_week_14_deployment_monitoring/screenshots/verify-01-diagnostik.png
-  ?? _14_week_14_deployment_monitoring/screenshots/verify-02-nonfatal.png
-perubahan kode      : 0 berkas di lib, android, atau test

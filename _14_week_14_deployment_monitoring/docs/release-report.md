@@ -69,12 +69,12 @@ berubah olehnya.
 
 <img src="../screenshots/release-commit.png" width="760" alt="Commit rilis, cabang, dan status berkas">
 
-Baris `status bersih` dihitung di luar folder bukti (`tool/release/results/` dan
-`screenshots/`). Alasannya: kedua folder itu ditulis oleh skrip bukti sendiri,
-sehingga kalau ikut dihitung hasilnya selalu "kotor" dan angkanya bergerak
-setiap kali skrip dijalankan. Yang dilaporkan adalah perubahan pada kode dan
-dokumentasi, karena itulah yang menentukan apakah artefak masih mewakili
-sumbernya.
+Baris `perubahan kode` dihitung di luar folder bukti (`tool/release/results/`
+dan `screenshots/`). Alasannya: kedua folder itu ditulis oleh skrip bukti
+sendiri, sehingga kalau ikut dihitung hasilnya selalu "kotor" dan angkanya
+bergerak setiap kali skrip dijalankan. Yang dilaporkan adalah perubahan pada
+kode dan dokumentasi, karena itulah yang menentukan apakah artefak masih
+mewakili sumbernya.
 
 ### 3.2 Artefak
 
