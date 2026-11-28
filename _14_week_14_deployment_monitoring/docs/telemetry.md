@@ -112,6 +112,7 @@ Tiga cara, dari yang paling mudah:
 | Batas | Keterangan |
 | :--- | :--- |
 | Firebase Analytics mengirim data agregat perangkat | Model perangkat dan versi OS tetap terkirim oleh SDK, di luar kendali aplikasi |
-| DebugView memakai perangkat uji | Pada build verifikasi, peristiwa tampil lebih cepat karena `debug.firebase.analytics.app` diaktifkan lewat adb |
+| Bukti penerimaan berasal dari log perangkat | Yang tersedia adalah log `FA-SVC` dan `Status Code: 200`, bukan tangkapan layar dashboard. Keduanya membuktikan penerimaan, bukan bahwa data sudah tampil di halaman yang benar |
 | Belum ada App Check | Permintaan ke Firebase belum diverifikasi berasal dari aplikasi asli. Tercatat di `langkah-berikutnya.md` |
 | Belum ada kebijakan retensi tertulis | Data mengikuti bawaan Firebase. Untuk produk sungguhan, kebijakan retensi perlu ditetapkan lebih dulu |
+| Izin `AD_ID` masih ada di APK | Disisipkan library Analytics, bukan oleh kode aplikasi. Belum dihapus, dan tercatat di `langkah-berikutnya.md` |

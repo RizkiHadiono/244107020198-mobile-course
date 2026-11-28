@@ -68,7 +68,10 @@ _14_week_14_deployment_monitoring/
 │   └── main.dart                           # inisialisasi Firebase
 ├── tool/release/
 │   ├── collect.mjs                         # kumpulkan bukti ke results/
-│   └── render.mjs                          # render bukti menjadi PNG
+│   ├── sanitize.mjs                        # samarkan penanda perangkat pada log
+│   ├── compare-apk.mjs                     # bandingkan isi biner dua build
+│   ├── render.mjs                          # render bukti teks menjadi PNG
+│   └── screenshots.mjs                     # perkecil tangkapan layar perangkat
 ├── docs/
 │   ├── release-report.md                   # laporan rilis lengkap
 │   ├── telemetry.md                        # apa yang dikirim dan tidak
@@ -89,8 +92,12 @@ flutter test
 # Kumpulkan bukti rilis
 node tool/release/collect.mjs
 
+# Samarkan penanda perangkat pada log bukti
+node tool/release/sanitize.mjs
+
 # Ubah bukti menjadi gambar
 node tool/release/render.mjs
+node tool/release/screenshots.mjs
 ```
 
 ## Dokumentasi pendukung

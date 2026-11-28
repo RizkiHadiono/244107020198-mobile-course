@@ -7,8 +7,3 @@ cabang              : main
 kode berubah        : tidak, artefak mewakili commit di atas
 catatan             : commit setelah commit rilis hanya menambah berkas
                       bukti, tidak mengubah kode yang dibangun
-catatan             : commit setelah commit rilis hanya menambah berkas
-                      bukti, tidak mengubah kode yang dibangun
-berkas berubah      :
-  M _14_week_14_deployment_monitoring/docs/release-report.md
-   M _14_week_14_deployment_monitoring/tool/release/collect.mjs
