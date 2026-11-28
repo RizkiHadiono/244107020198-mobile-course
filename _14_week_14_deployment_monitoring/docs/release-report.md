@@ -42,15 +42,16 @@ yang benar-benar dapat diperiksa, bukan ke pernyataan bahwa pekerjaan selesai.
 | Kriteria | Cara dibuktikan | Status |
 | :--- | :--- | :--- |
 | Kandidat beta dengan versi, build number, commit, AAB, dan hasil pemeriksaan | `tool/release/results/version.txt`, `commit.txt`, `gates.json`, `artifacts.json` | Terpenuhi |
-| Distribusi ke penguji dan uji pada perangkat | Firebase App Distribution: rilis `1fbv8cktj7ep8`, grup `beta-testers`, 1 penguji. Lalu instalasi dan pengujian pada emulator | Terpenuhi, dengan satu batas di bagian 4.4 |
+| Distribusi ke penguji dan uji pada perangkat | Firebase App Distribution: rilis `1fbv8cktj7ep8`, grup `beta-testers`, 1 penguji, halaman penguji menampilkan `1.2.0 (3)`. Lalu instalasi dan pengujian pada emulator | Terpenuhi, dengan dua batas di bagian 4.5 |
 | Crashlytics menerima laporan | Rantai `adb logcat` sampai `Status Code: 200` dari server Crashlytics | Terpenuhi |
 | Satu event Analytics non-sensitif | Event `beta_feedback_sent` pada log `FA-SVC`, tanpa teks yang diketik penguji | Terpenuhi |
 | `docs/release-report.md` berisi bukti, temuan, dampak, keputusan, langkah berikutnya | Dokumen ini | Terpenuhi |
 
-Kata "dengan satu batas" pada baris distribusi bukan kehati-hatian berlebihan.
-Server membuktikan rilis terkirim ke grup, tetapi belum ada bukti penguji
-membuka undangan dan memasang dari tautan itu. Alasannya dijelaskan apa adanya
-di bagian 4.4.
+Kata "dengan dua batas" pada baris distribusi bukan kehati-hatian berlebihan.
+Server membuktikan rilis terkirim ke grup, dan tangkapan layar membuktikan
+halaman penguji menampilkannya. Yang belum terbukti adalah pemasangan dari
+tautan itu dan bahwa undangan sampai ke alamat penguji yang diundang. Alasannya
+dijelaskan apa adanya di bagian 4.5.
 
 ---
 
@@ -196,20 +197,55 @@ dilakukan lewat `testerEmails` pada panggilan `distribute`, dan hasilnya
 terbukti benar: daftar penguji proyek memuat alamat tersebut dengan
 `lastActivityTime` sesaat setelah distribusi.
 
-### 4.4 Batas bukti ini
+### 4.4 Bukti dari sisi penguji
 
-Yang dibuktikan oleh respons server: rilis ada, versinya benar, dan rilis itu
-terdistribusi ke grup `beta-testers` yang berisi satu penguji.
+Sisi server sudah terbukti di bagian 4.1. Sisi penguji dibuktikan dengan
+tangkapan layar halaman App Distribution yang dibuka dari perangkat, beberapa
+jam setelah distribusi.
 
-Yang **tidak** dibuktikan: bahwa penguji membuka undangan dan memasang
-aplikasi dari App Distribution. Untuk itu perlu tangkapan layar dari perangkat
-penguji atau dari halaman App Distribution di konsol. Pengujian pada bagian 5
-dilakukan dengan memasang APK yang sama lewat `adb`, bukan lewat tautan
-undangan.
+<img src="../screenshots/distribution-tester-01.png" width="320" alt="Halaman penguji App Distribution menampilkan rilis 1.2.0 (3)">
 
-Perbedaan itu bukan hal kecil. Uji perangkat membuktikan aplikasi berjalan,
-sedangkan distribusi membuktikan aplikasi sampai ke tangan penguji. Keduanya
-terpisah, dan laporan ini tidak menyatukan keduanya menjadi satu klaim.
+Yang terbaca dari gambar itu, dicocokkan dengan keadaan di server:
+
+| Hal | Nilai pada layar | Cocok dengan server |
+| :--- | :--- | :--- |
+| Nama aplikasi | Clean Notes | ya |
+| Package | `com.example.week14_deployment_monitoring` | ya |
+| Versi | `1.2.0 (3)` | ya, `1.2.0+3` |
+| Label | Terbaru | ya, hanya ada satu rilis |
+| Waktu rilis | 29 Nov 2026 01.03.08 | `2026-11-28T18:03:08Z`, selisih 7 jam karena zona waktu perangkat |
+| Catatan rilis | teks yang sama kata per kata | ya, hasil `PATCH` pada bagian 4.2 |
+| Tombol | Download | tersedia |
+
+Kecocokan catatan rilis adalah bagian yang paling meyakinkan. Teks itu tidak
+diketik di halaman, melainkan dikirim lewat `PATCH` pada 28 November 18:03 UTC.
+Halaman penguji yang menampilkan teks yang sama berarti halaman itu membaca
+rilis yang sama, bukan rilis lain.
+
+### 4.5 Yang masih belum terbukti
+
+Dua hal, dan keduanya perlu disebut karena gambar di atas mudah dibaca sebagai
+bukti yang lebih kuat daripada kenyataannya.
+
+**Pertama, pemasangan belum terbukti.** Tombol `Download` terlihat, tetapi tidak
+ada bukti unduhan selesai dan aplikasi dibuka dari situ. Pengujian pada bagian 5
+memakai `adb` dengan APK yang hash-nya sama, bukan tautan undangan.
+
+**Kedua, akun yang tampil bukan alamat penguji yang diundang.** Baris `Kontak`
+menampilkan `rizkihadiono95@gmail.com`, yaitu akun pemilik proyek, sedangkan
+penguji yang diundang adalah `rizkihadiono2@gmail.com`. Halaman penguji memang
+dapat dibuka pemilik proyek. Karena itu gambar ini membuktikan halaman penguji
+dan rilisnya berfungsi, belum membuktikan undangan sampai ke alamat penguji
+tersebut.
+
+Dengan begitu batasnya menyempit tetapi belum hilang. Yang sudah terbukti:
+rilis terkirim ke grup, halaman penguji menampilkannya dengan versi dan catatan
+yang benar, dan berkasnya tersedia untuk diunduh. Yang belum terbukti: satu
+penguji menerima undangan, memasang, dan membuka aplikasi dari tautan itu.
+
+Uji perangkat dan distribusi tetap dua hal terpisah. Uji perangkat membuktikan
+aplikasi berjalan, distribusi membuktikan aplikasi sampai ke tangan penguji.
+Laporan ini tidak menyatukan keduanya menjadi satu klaim.
 
 ---
 
@@ -378,7 +414,7 @@ yang mengidentifikasi orang.
 | 5 | Crash fatal belum diuji | Catatan di `langkah-berikutnya.md` | Jalur pelaporan crash fatal belum terbukti bekerja pada build ini |
 | 6 | Belum ada App Check | `langkah-berikutnya.md` | Siapa pun yang memegang `google-services.json` dapat mengirim event ke proyek yang sama |
 | 7 | Keyboard menutupi tombol masuk pada layar kecil | Pengamatan saat pengujian | Pengguna harus menutup keyboard lebih dulu. Bukan kegagalan fungsi, tetapi mengurangi kenyamanan |
-| 8 | Penguji belum membuka undangan App Distribution | `lastActivityTime` hanya mencatat undangan dibuat, bukan aplikasi terpasang | Rantai distribusi belum terbukti sampai ke perangkat penguji. Lihat bagian 4.4 |
+| 8 | Pemasangan dari tautan App Distribution belum terbukti | Tangkapan layar halaman penguji menunjukkan tombol `Download`; tidak ada bukti unduhan selesai. Baris `Kontak` juga menampilkan akun pemilik proyek, bukan alamat penguji yang diundang | Rantai distribusi terbukti sampai halaman unduhan, belum sampai aplikasi terbuka di perangkat penguji. Lihat bagian 4.5 |
 
 Temuan 1 sampai 3 baru terlihat karena bukti diperiksa pada tingkat artefak dan
 log, bukan hanya dari tampilan aplikasi. Ketiganya tidak akan muncul dari
@@ -488,9 +524,9 @@ benar.
 | Crash fatal belum diuji | Yang terbukti hanya jalur error non-fatal |
 | Stack trace belum tersimbolkan | Laporan masuk, tetapi belum dapat dibaca sebagai nama fungsi |
 | Signing masih debug | Jalur Play Console belum terbuka |
-| Tidak ada tangkapan layar dashboard Firebase | Bukti penerimaan memakai log `adb` sampai `Status Code: 200`, yang membuktikan server menerima, tetapi tidak menampilkan isi dashboard. Bukti distribusi memakai respons REST API, juga bukan tangkapan layar |
+| Tidak ada tangkapan layar dashboard Firebase | Bukti penerimaan memakai log `adb` sampai `Status Code: 200`, yang membuktikan server menerima, tetapi tidak menampilkan isi dashboard. Bukti distribusi memakai respons REST API ditambah tangkapan layar halaman penguji, bukan dashboard konsol |
 | App Check belum aktif | Permintaan ke Firebase belum diverifikasi berasal dari aplikasi asli |
-| Penguji belum memasang dari tautan App Distribution | Rilis terdistribusi, tetapi pemasangan pada pengujian memakai `adb` dengan APK yang sama |
+| Pemasangan dari tautan App Distribution belum terbukti | Halaman penguji terbukti menampilkan rilis dan menyediakan tombol `Download`, tetapi unduhan selesai dan aplikasi terbuka belum terdokumentasi |
 
 Baris kelima perlu penjelasan. Dashboard Crashlytics dan Analytics tidak
 ditangkap layarnya, karena hal itu memerlukan sesi peramban pemilik proyek.
@@ -531,6 +567,7 @@ dapat berjalan paralel.
 | `tool/release/results/manifest.txt` | Keluaran `aapt2 dump badging` |
 | `tool/release/results/apk-compare.txt` | Perbandingan string `libapp.so` dua build |
 | `tool/release/results/distribution.txt` | Rilis, grup, dan penguji yang dibaca dari server |
+| `screenshots/distribution-tester-01.png` | Halaman penguji App Distribution yang menampilkan rilis `1.2.0 (3)` |
 | `tool/release/results/crashlytics.clean.txt` | Log Crashlytics setelah disamarkan |
 | `tool/release/results/analytics.clean.txt` | Log Analytics build verifikasi setelah disamarkan |
 | `tool/release/results/analytics-beta.clean.txt` | Log Analytics build beta setelah disamarkan |

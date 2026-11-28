@@ -82,10 +82,16 @@ pemilik proyek, bukan keputusan otomatis.
 
 ### 3.4 Bukti pemasangan oleh penguji
 
-Distribusi sudah terbukti sampai server, tetapi belum terbukti sampai
-perangkat penguji. Yang perlu ditambahkan: tangkapan layar dari halaman App
-Distribution di konsol yang menunjukkan `installationCount` lebih dari nol,
-atau tangkapan layar perangkat penguji setelah memasang dari tautan undangan.
+Halaman penguji App Distribution sudah terbukti menampilkan rilis `1.2.0 (3)`
+lewat tangkapan layar di `screenshots/distribution-tester-01.png`. Yang belum
+terbukti adalah langkah setelahnya: unduhan selesai, pemasangan, dan aplikasi
+dibuka dari tautan itu.
+
+Yang perlu ditambahkan agar bagian ini tuntas: tangkapan layar halaman rilis di
+konsol yang menunjukkan `installationCount` lebih dari nol, atau tangkapan
+layar perangkat setelah memasang dari tautan undangan. Perlu juga dipastikan
+akun penguji yang membuka undangan benar-benar `rizkihadiono2@gmail.com`, karena
+tangkapan layar yang ada dibuat dari akun pemilik proyek.
 
 ### 3.5 Uji crash fatal
 

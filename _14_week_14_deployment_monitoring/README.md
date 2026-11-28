@@ -30,7 +30,7 @@ Pekerjaan yang dilakukan:
 | Ketentuan codelab | Implementasi | Bukti |
 | :--- | :--- | :--- |
 | Kandidat beta dengan versi, build, commit, AAB, hasil pemeriksaan | `pubspec.yaml` versi `1.2.0+3`, AAB release, `tool/release/results/` | `release-version.png`, `release-commit.png`, `release-artifacts.png` |
-| Distribusi ke Internal testing atau App Distribution dan uji perangkat | Firebase App Distribution: rilis `1fbv8cktj7ep8`, grup `beta-testers`, 1 penguji. Instalasi uji lewat adb | `release-distribution.png`, `test-*.png` |
+| Distribusi ke Internal testing atau App Distribution dan uji perangkat | Firebase App Distribution: rilis `1fbv8cktj7ep8`, grup `beta-testers`, 1 penguji. Halaman penguji terbukti menampilkan `1.2.0 (3)`. Instalasi uji lewat adb | `release-distribution.png`, `distribution-tester-01.png`, `test-*.png` |
 | Crashlytics dan satu event Analytics non-sensitif, verifikasi dashboard | `recordFlutterFatalError`, `PlatformDispatcher.onError`, event `beta_feedback_sent` | `telemetry-crashlytics.png`, `telemetry-analytics.png` |
 | `docs/release-report.md` | Laporan lengkap 10 bagian | [`docs/release-report.md`](docs/release-report.md) |
 | Catat penggunaan AI, konteks log yang disamarkan, cara verifikasi | Bagian 9 laporan | [`docs/release-report.md`](docs/release-report.md) |
@@ -77,7 +77,8 @@ _14_week_14_deployment_monitoring/
 │   ├── release-report.md                   # laporan rilis lengkap
 │   ├── telemetry.md                        # apa yang dikirim dan tidak
 │   └── langkah-berikutnya.md               # pekerjaan yang tersisa
-└── screenshots/                            # bukti gambar
+├── screenshots/                            # bukti gambar
+└── Laporan-Praktikum-Week-14.md            # laporan praktikum minggu ini
 ```
 
 ## Menjalankan sendiri
@@ -109,3 +110,5 @@ node tool/release/screenshots.mjs
   sengaja tidak dikirim, beserta alasannya.
 - [`docs/langkah-berikutnya.md`](docs/langkah-berikutnya.md): pekerjaan manual
   dan celah yang perlu ditutup sebelum rilis lebih luas.
+- [`Laporan-Praktikum-Week-14.md`](Laporan-Praktikum-Week-14.md): laporan
+  praktikum lengkap dengan refleksi dan seluruh screenshot.
