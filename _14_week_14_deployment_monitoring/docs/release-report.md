@@ -200,8 +200,8 @@ terbukti benar: daftar penguji proyek memuat alamat tersebut dengan
 ### 4.4 Bukti dari sisi penguji
 
 Sisi server sudah terbukti di bagian 4.1. Sisi penguji dibuktikan dengan
-tangkapan layar halaman App Distribution yang dibuka dari perangkat, beberapa
-jam setelah distribusi.
+tangkapan layar halaman App Distribution yang dibuka dari perangkat, satu menit
+setelah rilis dibuat.
 
 <img src="../screenshots/distribution-tester-01.png" width="320" alt="Halaman penguji App Distribution menampilkan rilis 1.2.0 (3)">
 
