@@ -1,0 +1,290 @@
+﻿11-28 18:55:00.612 10036 10281 V FA      : Connecting to remote service
+11-28 18:55:00.623 10036 10281 D FA      : Connected to remote service
+11-28 18:55:00.623 10036 10281 V FA      : Processing queued up service tasks: 1
+11-28 18:55:00.634 10036 10281 V FA      : Logging telemetry for logEvent from database
+11-28 18:55:00.635  9155 10282 V FA-SVC  : Populate EES config from database on cache miss. appId: com.example.week14_deployment_monitoring
+11-28 18:55:00.635  9155 10282 V FA-SVC  : Parsed config. version, gmp_app_id: 1795865863087703, 1:1000454076185:android:d3a70dc1027e4d6bbaf788
+11-28 18:55:00.635  9155 10282 V FA-SVC  : EES not loaded for: com.example.week14_deployment_monitoring
+11-28 18:55:00.636  9155 10282 V FA-SVC  : Logging event: origin=app,name=beta_feedback_sent,params=Bundle[{screen_name=notes, ga_event_origin(_o)=app, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=7059292511888222851, has_note_selected=0, comment_length_bucket=short}]
+11-28 18:55:00.652  9155 10282 V FA-SVC  : Upload scheduled in approximately ms: 500
+11-28 18:55:00.653  9155 10282 V FA-SVC  : Scheduling upload, millis: 500
+11-28 18:55:00.653  9155 10282 V FA-SVC  : Background event processing time, ms: 17
+11-28 18:55:01.153  9155 10282 V FA-SVC  : Unscheduling upload
+11-28 18:55:01.155  9155 10282 V FA-SVC  : Starting upload from DelayedRunnable
+11-28 18:55:01.158  9155 10282 V FA-SVC  : Setting user property: non_personalized_ads(_npa), 0
+11-28 18:55:01.161  9155 10282 V FA-SVC  : Bundling raw events. appId, hasRealtimeData, totalEvents: com.example.week14_deployment_monitoring, false, 1
+11-28 18:55:01.161  9155 10282 V FA-SVC  : Saving bundle, size: 628
+11-28 18:55:01.170  9155 10282 D FA-SVC  : Uploading events. Elapsed time since last upload attempt (ms): 504
+11-28 18:55:01.172  9155 10282 V FA-SVC  : Uploading data. app, uncompressed size, data: com.example.week14_deployment_monitoring, 735, 
+11-28 18:55:01.172  9155 10282 V FA-SVC  : batch {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :   bundle {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     protocol_version: 1
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     platform: android
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     gmp_version: 196007
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     uploading_gmp_version: 264531
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     dynamite_version: 220
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     config_version: 1795865863087703
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     gmp_app_id: 1:1000454076185:android:d3a70dc1027e4d6bbaf788
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     app_id: com.example.week14_deployment_monitoring
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     app_version: 1.2.0
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     app_version_major: 3
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     firebase_instance_id: dQkhm1G2SNKBaiPy7PJmJz
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     dev_cert_hash: 3091558126626553420
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     app_store: manual_install
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     upload_timestamp_millis: 1795866901156
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     start_timestamp_millis: 1795866900602
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     end_timestamp_millis: 1795866900602
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     previous_bundle_start_timestamp_millis: 1795866850500
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     previous_bundle_end_timestamp_millis: 1795866850500
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     app_instance_id: 06126d3fe823f93e70c68681483cd12e
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     resettable_device_id: c51f2a71-5e45-414c-8491-8513a286b73c
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     ds_id: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     limited_ad_tracking: false
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     os_version: 17
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     device_model: sdk_gphone16k_x86_64
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_default_language: en-us
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     time_zone_offset_minutes: 420
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     bundle_sequential_index: 9
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     delivery_index: 8
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     service_upload: true
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     health_monitor: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     consent_signals: G1--
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     is_dma_region: false
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     consent_diagnostics: 19911
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     target_os_version: 36
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_property {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       set_timestamp_millis: 1795866394299
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: first_open_time(_fot)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       string_value: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       int_value: 1795867200000
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_property {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       set_timestamp_millis: 1795866394299
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: first_open_after_install(_fi)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       string_value: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       int_value: 1
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_property {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       set_timestamp_millis: 1795866399905
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: ga_session_number(_sno)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       string_value: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       int_value: 1
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_property {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       set_timestamp_millis: 1795866399905
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: ga_session_id(_sid)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       string_value: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       int_value: 1795866399
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_property {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       set_timestamp_millis: 1795866901158
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: lifetime_user_engagement(_lte)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       string_value: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       int_value: 1
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_property {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       set_timestamp_millis: 1795866901158
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: session_user_engagement(_se)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       string_value: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       int_value: 0
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     user_property {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       set_timestamp_millis: 1795866901158
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: non_personalized_ads(_npa)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       string_value: 
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       int_value: 0
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     event {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: beta_feedback_sent
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       timestamp_millis: 1795866900602
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       corrected_timestamp_millis: 1795866904572
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       previous_timestamp_millis: 1795866642491
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: screen_name
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         string_value: notes
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: ga_event_origin(_o)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         string_value: app
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: _r
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         int_value: 1
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: ga_screen_class(_sc)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         string_value: MainActivity
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: ga_screen_id(_si)
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         int_value: 7059292511888222851
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: _dbg
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         int_value: 1
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: has_note_selected
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         int_value: 0
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       param {
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         name: comment_length_bucket
+11-28 18:55:01.172  9155 10282 V FA-SVC  :         string_value: short
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :     }
+11-28 18:55:01.172  9155 10282 V FA-SVC  :   }
+11-28 18:55:01.172  9155 10282 V FA-SVC  : } // End-of-batch
+11-28 18:55:01.172  9155 10282 V FA-SVC  : Uploading bundle with GmsCore network library. app: com.example.week14_deployment_monitoring
+11-28 18:55:01.173  9155 10282 V FA-SVC  : Not stopping services. fetch, network, upload: false, true, false
+11-28 18:55:02.087  9155 10291 V FA-SVC  : Gms url request successful. app: com.example.week14_deployment_monitoring, GOOGLE_ANALYTICS
+11-28 18:55:02.088  9155 10282 V FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+11-28 18:55:02.089  9155 10282 V FA-SVC  : Upload scheduled in approximately ms: 3599999
+11-28 18:55:02.089  9155 10282 V FA-SVC  : Scheduling upload, millis: 3599999
+11-28 18:55:02.090  9155 10282 V FA-SVC  : Successful upload. Got network response. code, size: 204, 0
+11-28 18:55:02.101  9155 10282 V FA-SVC  : Nothing to upload or uploading impossible
+11-28 18:55:02.102  9155 10282 V FA-SVC  : Unscheduling upload
+11-28 18:55:02.103  9155 10282 V FA-SVC  : Stopping uploading service(s)
+11-28 18:55:05.638 10036 10281 V FA      : Inactivity, disconnecting from the service
+11-28 18:55:59.321 10036 10374 V FA      : Connecting to remote service
+11-28 18:55:59.335 10036 10374 D FA      : Connected to remote service
+11-28 18:55:59.335 10036 10374 V FA      : Processing queued up service tasks: 1
+11-28 18:55:59.345 10036 10374 V FA      : Logging telemetry for logEvent from database
+11-28 18:55:59.346  9155 10375 V FA-SVC  : Populate EES config from database on cache miss. appId: com.example.week14_deployment_monitoring
+11-28 18:55:59.346  9155 10375 V FA-SVC  : Parsed config. version, gmp_app_id: 1795865863087703, 1:1000454076185:android:d3a70dc1027e4d6bbaf788
+11-28 18:55:59.346  9155 10375 V FA-SVC  : EES not loaded for: com.example.week14_deployment_monitoring
+11-28 18:55:59.347  9155 10375 V FA-SVC  : Logging event: origin=app,name=telemetry_selftest,params=Bundle[{build_label=verify, screen_name=diagnostics, ga_event_origin(_o)=app, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=7059292511888222851}]
+11-28 18:55:59.357  9155 10375 V FA-SVC  : Upload scheduled in approximately ms: 500
+11-28 18:55:59.357  9155 10375 V FA-SVC  : Scheduling upload, millis: 500
+11-28 18:55:59.358  9155 10375 V FA-SVC  : Background event processing time, ms: 11
+11-28 18:55:59.861  9155 10375 V FA-SVC  : Unscheduling upload
+11-28 18:55:59.863  9155 10375 V FA-SVC  : Starting upload from DelayedRunnable
+11-28 18:55:59.867  9155 10375 V FA-SVC  : Setting user property: non_personalized_ads(_npa), 0
+11-28 18:55:59.869  9155 10375 V FA-SVC  : Bundling raw events. appId, hasRealtimeData, totalEvents: com.example.week14_deployment_monitoring, false, 1
+11-28 18:55:59.870  9155 10375 V FA-SVC  : Saving bundle, size: 613
+11-28 18:55:59.876  9155 10375 D FA-SVC  : Uploading events. Elapsed time since last upload attempt (ms): 506
+11-28 18:55:59.880  9155 10375 V FA-SVC  : Uploading data. app, uncompressed size, data: com.example.week14_deployment_monitoring, 709, 
+11-28 18:55:59.880  9155 10375 V FA-SVC  : batch {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :   bundle {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     protocol_version: 1
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     platform: android
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     gmp_version: 196007
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     uploading_gmp_version: 264531
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     dynamite_version: 220
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     config_version: 1795865863087703
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     gmp_app_id: 1:1000454076185:android:d3a70dc1027e4d6bbaf788
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     app_id: com.example.week14_deployment_monitoring
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     app_version: 1.2.0
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     app_version_major: 3
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     firebase_instance_id: dQkhm1G2SNKBaiPy7PJmJz
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     dev_cert_hash: 3091558126626553420
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     app_store: manual_install
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     upload_timestamp_millis: 1795866959863
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     start_timestamp_millis: 1795866959307
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     end_timestamp_millis: 1795866959307
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     previous_bundle_start_timestamp_millis: 1795866900602
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     previous_bundle_end_timestamp_millis: 1795866900602
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     app_instance_id: 06126d3fe823f93e70c68681483cd12e
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     resettable_device_id: c51f2a71-5e45-414c-8491-8513a286b73c
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     ds_id: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     limited_ad_tracking: false
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     os_version: 17
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     device_model: sdk_gphone16k_x86_64
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_default_language: en-us
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     time_zone_offset_minutes: 420
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     bundle_sequential_index: 10
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     delivery_index: 9
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     service_upload: true
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     health_monitor: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     consent_signals: G1--
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     is_dma_region: false
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     consent_diagnostics: 19911
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     target_os_version: 36
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_property {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       set_timestamp_millis: 1795866394299
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: first_open_time(_fot)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       string_value: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       int_value: 1795867200000
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_property {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       set_timestamp_millis: 1795866394299
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: first_open_after_install(_fi)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       string_value: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       int_value: 1
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_property {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       set_timestamp_millis: 1795866399905
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: ga_session_number(_sno)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       string_value: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       int_value: 1
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_property {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       set_timestamp_millis: 1795866399905
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: ga_session_id(_sid)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       string_value: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       int_value: 1795866399
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_property {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       set_timestamp_millis: 1795866959866
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: lifetime_user_engagement(_lte)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       string_value: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       int_value: 1
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_property {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       set_timestamp_millis: 1795866959866
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: session_user_engagement(_se)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       string_value: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       int_value: 0
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     user_property {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       set_timestamp_millis: 1795866959867
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: non_personalized_ads(_npa)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       string_value: 
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       int_value: 0
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     event {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: telemetry_selftest
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       timestamp_millis: 1795866959307
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       corrected_timestamp_millis: 1795866963277
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       previous_timestamp_millis: 1795866718693
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       param {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         name: build_label
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         string_value: verify
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       param {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         name: screen_name
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         string_value: diagnostics
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       param {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         name: ga_event_origin(_o)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         string_value: app
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       param {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         name: _r
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         int_value: 1
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       param {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         name: ga_screen_class(_sc)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         string_value: MainActivity
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       param {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         name: ga_screen_id(_si)
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         int_value: 7059292511888222851
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       param {
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         name: _dbg
+11-28 18:55:59.880  9155 10375 V FA-SVC  :         int_value: 1
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :     }
+11-28 18:55:59.880  9155 10375 V FA-SVC  :   }
+11-28 18:55:59.880  9155 10375 V FA-SVC  : } // End-of-batch
+11-28 18:55:59.880  9155 10375 V FA-SVC  : Uploading bundle with GmsCore network library. app: com.example.week14_deployment_monitoring
+11-28 18:55:59.882  9155 10375 V FA-SVC  : Not stopping services. fetch, network, upload: false, true, false
+11-28 18:56:00.249  9155 10377 V FA-SVC  : Gms url request successful. app: com.example.week14_deployment_monitoring, GOOGLE_ANALYTICS
+11-28 18:56:00.250  9155 10375 V FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+11-28 18:56:00.251  9155 10375 V FA-SVC  : Upload scheduled in approximately ms: 3599999
+11-28 18:56:00.251  9155 10375 V FA-SVC  : Scheduling upload, millis: 3599999
+11-28 18:56:00.252  9155 10375 V FA-SVC  : Successful upload. Got network response. code, size: 204, 0
+11-28 18:56:00.263  9155 10375 V FA-SVC  : Nothing to upload or uploading impossible
+11-28 18:56:00.263  9155 10375 V FA-SVC  : Unscheduling upload
+11-28 18:56:00.265  9155 10375 V FA-SVC  : Stopping uploading service(s)
+11-28 18:56:04.353 10036 10374 V FA      : Inactivity, disconnecting from the service

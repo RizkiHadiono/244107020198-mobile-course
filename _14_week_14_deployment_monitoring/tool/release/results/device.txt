@@ -1,0 +1,18 @@
+﻿PERANGKAT UJI
+model          : sdk_gphone16k_x86_64
+nama pasar     : 
+versi Android  : 17
+API level      : 37
+arsitektur     : x86_64
+tipe build     : user
+serial emulator: EMULATOR37X1X11X0
+
+PAKET TERPASANG
+versionCode=3 minSdk=24 targetSdk=36
+versionName=1.2.0
+lastUpdateTime=2026-11-28 18:46:21
+firstInstallTime=2026-11-28 18:46:21
+
+UKURAN LAYAR
+Physical size: 1080x2400
+Physical density: 420

@@ -1,0 +1,143 @@
+# Workflow rilis beta untuk proyek Flutter Week 14.
+#
+# Berbeda dari workflow CI di minggu sebelumnya, workflow ini TIDAK berjalan
+# otomatis pada setiap push. Alasannya: artefak rilis hanya boleh dibuat pada
+# commit yang sengaja dipilih, bukan pada setiap commit percobaan.
+#
+# Yang dihasilkan: satu AAB release beserta ringkasan versi dan commit, diunggah
+# sebagai artefak yang dapat diunduh. Unggahan ke Firebase App Distribution
+# dilakukan manual dari mesin pengembang, karena memerlukan token rahasia yang
+# tidak disimpan di repository.
+name: Beta Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_label:
+        description: 'Label rilis, mis. beta-1'
+        required: true
+        default: 'beta-1'
+      run_gates:
+        description: 'Jalankan gate sebelum build (disarankan)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beta-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-beta:
+    name: Build kandidat beta
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    defaults:
+      run:
+        working-directory: _14_week_14_deployment_monitoring
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Versi dipatok, sama seperti workflow CI. Pipeline yang menguji versi
+      # SDK yang bergerak sendiri akan gagal pada waktu yang tidak dapat
+      # diperkirakan, dan kegagalannya tidak dapat direproduksi secara lokal.
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.6'
+          channel: stable
+          cache: true
+
+      - name: Tampilkan versi Flutter dan Dart
+        run: |
+          flutter --version
+          dart --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Install SQLite library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+
+      # Gate hanya berjalan bila diminta. Untuk hotfix darurat, gate dapat
+      # dilewati lewat input workflow, dan pilihan itu tercatat di halaman run.
+      - name: Verify formatting
+        if: ${{ inputs.run_gates }}
+        run: |
+          set -o pipefail
+          dart format --output=none --set-exit-if-changed . 2>&1 | tee format.log
+
+      - name: Analyze
+        if: ${{ inputs.run_gates }}
+        run: |
+          set -o pipefail
+          flutter analyze --fatal-infos 2>&1 | tee analyze.log
+
+      - name: Run tests
+        if: ${{ inputs.run_gates }}
+        run: |
+          set -o pipefail
+          flutter test 2>&1 | tee test.log
+
+      # AAB adalah format yang diminta Google Play. APK tetap dibangun karena
+      # Firebase App Distribution menerima keduanya dan APK lebih mudah
+      # dipasang langsung lewat adb pada perangkat uji.
+      - name: Build release App Bundle
+        run: flutter build appbundle --release
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      # Ringkasan ini yang dibaca saat meninjau rilis. Isinya diambil dari
+      # berkas yang benar-benar ada, bukan dari nilai yang diketik di workflow.
+      - name: Ringkas kandidat rilis
+        if: always()
+        run: |
+          {
+            echo "## Kandidat rilis: ${{ inputs.version_label }}"
+            echo
+            echo "| Hal | Nilai |"
+            echo "| :--- | :--- |"
+            echo "| Commit | \`${{ github.sha }}\` |"
+            echo "| Versi | $(grep -m1 '^version:' pubspec.yaml | cut -d' ' -f2) |"
+            echo "| Pelari | \`${{ runner.os }}\` |"
+            echo "| Gate dijalankan | ${{ inputs.run_gates }} |"
+            echo
+            for f in format.log analyze.log test.log; do
+              echo "### \`$f\`"
+              if [ -f "$f" ]; then
+                echo '```'
+                tail -n 20 "$f"
+                echo '```'
+              else
+                echo "_Tidak dihasilkan._"
+              fi
+              echo
+            done
+            echo "### Artefak"
+            ls -lh build/app/outputs/bundle/release/*.aab \
+                   build/app/outputs/flutter-apk/*.apk 2>/dev/null || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload AAB dan APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: beta-${{ inputs.version_label }}-${{ github.sha }}
+          path: |
+            _14_week_14_deployment_monitoring/build/app/outputs/bundle/release/app-release.aab
+            _14_week_14_deployment_monitoring/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14

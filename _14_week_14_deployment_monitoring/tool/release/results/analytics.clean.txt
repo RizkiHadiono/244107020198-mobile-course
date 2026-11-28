@@ -1,0 +1,4 @@
+11-28 18:55:00.636  9155 10282 V FA-SVC  : Logging event: origin=app,name=beta_feedback_sent,params=Bundle[{screen_name=notes, ga_event_origin(_o)=app, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=<disamarkan>, has_note_selected=0, comment_length_bucket=short}]
+11-28 18:55:01.172  9155 10282 V FA-SVC  :       name: beta_feedback_sent
+11-28 18:55:59.347  9155 10375 V FA-SVC  : Logging event: origin=app,name=telemetry_selftest,params=Bundle[{build_label=verify, screen_name=diagnostics, ga_event_origin(_o)=app, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=<disamarkan>}]
+11-28 18:55:59.880  9155 10375 V FA-SVC  :       name: telemetry_selftest
