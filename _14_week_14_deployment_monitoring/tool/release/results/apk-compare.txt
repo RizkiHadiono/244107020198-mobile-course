@@ -1,9 +1,9 @@
 PERBANDINGAN ISI BINER APK
 
-kandidat beta : C:\Users\Rizki\AppData\Local\Temp\beta-candidate.apk
+kandidat beta : C:\Users\Rizki\AppData\Local\Temp\beta-final.apk
   ukuran APK  : 53.69 MB
   libapp.so   : 6.25 MB
-build verifikasi : build\app\outputs\flutter-apk\app-release.apk
+build verifikasi : C:\Users\Rizki\AppData\Local\Temp\verify-selftest.apk
   ukuran APK  : 53.77 MB
   libapp.so   : 6.31 MB
 
@@ -29,9 +29,11 @@ Keterangan tiap string:
   Teks disimpan di perangkat ini saja      keterangan privasi dialog
 
 KESIMPULAN
-  Build verifikasi memuat 8 dari 8 penanda layar diagnostik.
-  Build beta memuat 4 dari 8 penanda tersebut.
+  Penanda layar diagnostik  beta 0/4, verifikasi 4/4
+  Penanda umpan balik beta  beta 4/4, verifikasi 4/4
 
   LULUS: kode layar diagnostik ada di build verifikasi dan tidak ada di
   build beta. Penguji tidak dapat membuka layar uji, bukan sekadar tidak
   melihat tombolnya.
+
+  LULUS: fitur umpan balik ada di kedua build, sesuai rancangan.

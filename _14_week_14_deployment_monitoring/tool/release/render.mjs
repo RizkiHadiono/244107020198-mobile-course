@@ -165,6 +165,12 @@ const JOBS = [
     accent: '#06b6d4',
   },
   {
+    input: 'apk-compare.txt',
+    output: 'release-apk-compare.png',
+    title: 'Perbandingan isi biner APK beta dan build verifikasi',
+    accent: '#e879f9',
+  },
+  {
     input: 'device.txt',
     output: 'device-test.png',
     title: 'Perangkat uji dan paket terpasang',

@@ -1,0 +1,9 @@
+{
+  "version": "1.2.0+3",
+  "versionConsistent": true,
+  "commit": "c30a7a9",
+  "gatesRun": 3,
+  "gatesFailed": 0,
+  "artifactsBuilt": 2,
+  "collectedAt": "2026-11-28T12:33:58.899Z"
+}

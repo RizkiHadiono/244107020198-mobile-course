@@ -26,6 +26,8 @@ agar batas antara "sudah terbukti" dan "masih diasumsikan" tetap terlihat.
 | 2 | Revoke API key Gemini lama dari Week 13 | Butuh akses akun pemilik proyek. Mengganti teks di source tidak menghapus nilai dari riwayat Git |
 | 3 | Uji pada perangkat Android fisik | Praktikum ini memakai emulator. Emulator membuktikan aplikasi berjalan, bukan bahwa aplikasi nyaman dipakai di perangkat sungguhan |
 | 4 | Tetapkan kebijakan retensi data Firebase | Mengikuti bawaan Firebase. Untuk produk sungguhan, ini harus diputuskan lebih dulu |
+| 5 | Hapus izin `AD_ID` yang dibawa library Analytics | Belum dihapus karena mengubah manifest berarti membangun dan menguji ulang seluruh artefak. Temuan ini tercatat di laporan rilis |
+| 6 | Unggah berkas simbol agar stack trace terbaca | Log build menyebut `Mapping file ID is: null`, artinya belum ada mapping R8 maupun simbol Dart yang diunggah. Tanpa itu, laporan crash hanya berisi alamat, bukan nama fungsi |
 
 Nomor 1 adalah yang paling menghambat. Selama signing masih memakai debug
 keystore, jalur distribusi yang tersedia hanya App Distribution, bukan Play

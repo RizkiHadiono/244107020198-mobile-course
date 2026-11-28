@@ -121,23 +121,34 @@ for (const needle of NEEDLES) {
   lines.push(`  ${pad(needle.text, 40)} ${needle.note}`);
 }
 
+// Penanda dibagi dua kelompok, dan keduanya punya harapan yang berlawanan.
+// Empat entri pertama menandai layar diagnostik: harus ADA di build
+// verifikasi dan TIDAK ADA di build beta. Empat entri sisanya menandai fitur
+// umpan balik: harus ADA di kedua build, karena penguji memakainya.
+const DIAGNOSTIC_COUNT = 4;
+const FEEDBACK_COUNT = NEEDLES.length - DIAGNOSTIC_COUNT;
+
+const countPresent = (found, from, to) =>
+  found.slice(from, to).filter((needle) => needle.present).length;
+
+const betaDiagnostic = countPresent(beta.found, 0, DIAGNOSTIC_COUNT);
+const verifyDiagnostic = countPresent(verify.found, 0, DIAGNOSTIC_COUNT);
+const betaFeedback = countPresent(beta.found, DIAGNOSTIC_COUNT, NEEDLES.length);
+const verifyFeedback = countPresent(verify.found, DIAGNOSTIC_COUNT, NEEDLES.length);
+
 lines.push('');
 lines.push('KESIMPULAN');
 lines.push(
-  `  Build verifikasi memuat ${verifyHas} dari ${NEEDLES.length} penanda layar diagnostik.`,
+  `  Penanda layar diagnostik  beta ${betaDiagnostic}/${DIAGNOSTIC_COUNT}` +
+    `, verifikasi ${verifyDiagnostic}/${DIAGNOSTIC_COUNT}`,
 );
 lines.push(
-  `  Build beta memuat ${betaLeaks} dari ${NEEDLES.length} penanda tersebut.`,
+  `  Penanda umpan balik beta  beta ${betaFeedback}/${FEEDBACK_COUNT}` +
+    `, verifikasi ${verifyFeedback}/${FEEDBACK_COUNT}`,
 );
-
-// Penanda layar diagnostik adalah empat entri pertama. Penanda umpan balik
-// beta harus ada di kedua build, karena fitur itu memang untuk penguji.
-const diagnosticNeedles = 4;
-const betaDiagnosticLeaks = beta.found.slice(0, diagnosticNeedles).filter((n) => n.present).length;
-const verifyDiagnostic = verify.found.slice(0, diagnosticNeedles).filter((n) => n.present).length;
-
 lines.push('');
-if (betaDiagnosticLeaks === 0 && verifyDiagnostic > 0) {
+
+if (betaDiagnostic === 0 && verifyDiagnostic === DIAGNOSTIC_COUNT) {
   lines.push(
     '  LULUS: kode layar diagnostik ada di build verifikasi dan tidak ada di',
   );
@@ -147,8 +158,20 @@ if (betaDiagnosticLeaks === 0 && verifyDiagnostic > 0) {
   lines.push('  melihat tombolnya.');
 } else {
   lines.push(
-    `  PERIKSA: build beta memuat ${betaDiagnosticLeaks} penanda diagnostik, ` +
+    `  PERIKSA: build beta memuat ${betaDiagnostic} penanda diagnostik, ` +
       `build verifikasi ${verifyDiagnostic}.`,
+  );
+}
+
+lines.push('');
+if (betaFeedback === FEEDBACK_COUNT && verifyFeedback === FEEDBACK_COUNT) {
+  lines.push(
+    '  LULUS: fitur umpan balik ada di kedua build, sesuai rancangan.',
+  );
+} else {
+  lines.push(
+    `  PERIKSA: penanda umpan balik beta ${betaFeedback}/${FEEDBACK_COUNT}, ` +
+      `verifikasi ${verifyFeedback}/${FEEDBACK_COUNT}.`,
   );
 }
 
@@ -160,4 +183,10 @@ console.log(`\nTersimpan di ${path.relative(process.cwd(), out)}`);
 
 fs.rmSync(tempRoot, { recursive: true, force: true });
 
-if (betaDiagnosticLeaks !== 0 || verifyDiagnostic === 0) process.exit(1);
+if (
+  betaDiagnostic !== 0 ||
+  verifyDiagnostic !== DIAGNOSTIC_COUNT ||
+  betaFeedback !== FEEDBACK_COUNT
+) {
+  process.exit(1);
+}

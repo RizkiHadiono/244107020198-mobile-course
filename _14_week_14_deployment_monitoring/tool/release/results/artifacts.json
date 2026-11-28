@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "aab",
+    "path": "build/app/outputs/bundle/release/app-release.aab",
+    "exists": true,
+    "sizeBytes": 55892564,
+    "sizeMB": 53.3,
+    "sha256": "b792aca7d75bc807964f1d7bdf815d343364d717e57cf1952d8f1ed4ae005709",
+    "modifiedAt": "2026-11-28T11:58:16.746Z"
+  },
+  {
+    "kind": "apk",
+    "path": "build/app/outputs/flutter-apk/app-release.apk",
+    "exists": true,
+    "sizeBytes": 56300622,
+    "sizeMB": 53.69,
+    "sha256": "979ea25b65e4989cb377cb02fd8124ac100baae17b13a04d871d446aa9ab361c",
+    "modifiedAt": "2026-11-28T12:09:43.934Z"
+  }
+]

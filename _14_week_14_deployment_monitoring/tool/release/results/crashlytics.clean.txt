@@ -1,53 +1,33 @@
-﻿11-28 18:54:07.306 10036 10036 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for com.example.week14_deployment_monitoring
-11-28 18:54:07.309 10036 10036 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
-11-28 18:54:07.313 10036 10036 D FirebaseCrashlytics: AnalyticsConnector now available.
-11-28 18:54:07.316 10036 10036 D FirebaseCrashlytics: Registered Firebase Analytics listener.
-11-28 18:54:07.318 10036 10036 D FirebaseCrashlytics: Could not find resources: 0 0 0
-11-28 18:54:07.319 10036 10036 D FirebaseCrashlytics: Mapping file ID is: null
-11-28 18:54:07.319 10036 10036 V FirebaseCrashlytics: Installer package name is: null
-11-28 18:54:07.320 10036 10036 D FirebaseCrashlytics: Checking for cached settings...
-11-28 18:54:07.321 10036 10036 D FirebaseCrashlytics: Loaded cached settings: {"settings_version":3,"cache_duration":166373,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_analytics":false,"prompt_enabled":false,"push_enabled":false,"firebase_crashlytics_enabled":false,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"<disamarkan>","bundle_id":"com.example.week14_deployment_monitoring"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true,"expires_at":1796032769661}
-11-28 18:54:07.321 10036 10036 V FirebaseCrashlytics: Returning cached settings.
-11-28 18:54:07.321 10036 10036 V FirebaseCrashlytics: Configured not to require a build ID.
-11-28 18:54:07.325 10036 10036 I FirebaseCrashlytics: Registering with ProfilingManager; heap dump collection is disabled
-11-28 18:54:07.325 10036 10053 D FirebaseCrashlytics: Opening a new session with ID <session-id>
-11-28 18:54:07.327 10036 10036 D FirebaseCrashlytics: Successfully configured exception handler.
-11-28 18:54:07.327 10036 10036 D FirebaseCrashlytics: Initializing Crashlytics blocked main for 21 ms
-11-28 18:54:07.337 10036 10054 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
-11-28 18:54:07.338 10036 10053 V FirebaseCrashlytics: Determining Crashlytics installation ID...
-11-28 18:54:07.338 10036 10053 V FirebaseCrashlytics: Cached Firebase Installation ID: <disamarkan>
-11-28 18:54:07.338 10036 10053 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
-11-28 18:54:07.350 10036 10054 D FirebaseCrashlytics: App Quality Sessions session changed: SessionDetails(sessionId=<disamarkan>)
-11-28 18:54:07.352 10036 10053 V FirebaseCrashlytics: Fetched Firebase Installation ID: <disamarkan>
-11-28 18:54:07.352 10036 10053 V FirebaseCrashlytics: Install IDs: InstallIds{crashlyticsInstallId=<disamarkan>, firebaseInstallationId=<disamarkan>, firebaseAuthenticationToken=null}
-11-28 18:54:07.353 10036 10053 V FirebaseCrashlytics: Deferring native open session: <session-id>
-11-28 18:54:07.354 10036 10053 V FirebaseCrashlytics: Development platform is: Flutter
-11-28 18:54:07.355 10036 10053 V FirebaseCrashlytics: Initialization marker file was created.
-11-28 18:54:07.355 10036 10053 D FirebaseCrashlytics: Registered Firebase Analytics event receiver for breadcrumbs
-11-28 18:54:07.366 10036 10053 D FirebaseCrashlytics: Read version control info from file
-11-28 18:54:07.367 10036 10053 I FirebaseCrashlytics: Saved version control info
-11-28 18:54:07.367 10036 10053 V FirebaseCrashlytics: Finalizing previously open sessions.
-11-28 18:54:07.370 10036 10053 D FirebaseCrashlytics: No userId set for session <session-id>
-11-28 18:54:07.371 10036 10053 V FirebaseCrashlytics: No relevant ApplicationExitInfo occurred during session: <session-id>
-11-28 18:54:07.371 10036 10053 D FirebaseCrashlytics: Collecting ProfilingManager info for session: <session-id>
-11-28 18:54:07.371 10036 10053 D FirebaseCrashlytics: No trigger present for session: <session-id>
-11-28 18:54:07.372 10036 10053 V FirebaseCrashlytics: Finalizing report for session <session-id>
-11-28 18:54:07.373 10036 10053 D FirebaseCrashlytics: No userId set for session <session-id>
-11-28 18:54:07.373 10036 10053 D FirebaseCrashlytics: appQualitySessionId: <disamarkan>
-11-28 18:54:07.374 10036 10053 V FirebaseCrashlytics: Closed all previously open sessions.
-11-28 18:54:07.375 10036 10053 V FirebaseCrashlytics: Crash reports are available to be sent.
-11-28 18:54:07.375 10036 10053 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
-11-28 18:54:07.375 10036 10053 D FirebaseCrashlytics: Automatic data collection is enabled. Allowing upload.
-11-28 18:54:07.381 10036 10056 D FirebaseCrashlytics: Sending cached crash reports...
-11-28 18:54:07.384 10036 10054 D FirebaseCrashlytics: Sending report through Google DataTransport: <session-id>
-11-28 18:54:07.417 10036 10069 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
-11-28 18:54:09.415 10036 10054 D FirebaseCrashlytics: Crashlytics report successfully enqueued to DataTransport: <session-id>
-11-28 18:54:09.415 10036 10054 D FirebaseCrashlytics: Deleted report file: /data/user/0/com.example.week14_deployment_monitoring/files/.crashlytics.v3/com.example.week14_deployment_monitoring/reports/<session-id>
-11-28 18:54:09.420 10036 10051 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
-11-28 18:54:10.029 10036 10069 I TRuntime.CctTransportBackend: Status Code: 200
-11-28 18:54:10.501 10036 10056 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
-11-28 18:54:10.502 10036 10056 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
-11-28 18:54:10.507 10036 10052 D FirebaseCrashlytics: App Quality Sessions session changed: SessionDetails(sessionId=<disamarkan>)
-11-28 18:54:10.535 10036 10068 V FirebaseCrashlytics: Analytics listener received message. ID: 3, Extras: Bundle[{params=Bundle[mParcelledData.dataSize=108], name=_vs, timestampInMillis=1795866850500}]
-11-28 18:54:11.096 10036 10108 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
-11-28 18:54:11.905 10036 10051 I TRuntime.CctTransportBackend: Status Code: 200
+﻿11-28 19:20:48.828 13521 13521 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for com.example.week14_deployment_monitoring
+11-28 19:20:48.833 13521 13521 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:20:48.859 13521 13540 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:20:48.862 13521 13521 D FirebaseCrashlytics: Successfully configured exception handler.
+11-28 19:20:48.874 13521 13541 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:20:48.899 13521 13540 V FirebaseCrashlytics: Finalizing report for session <session-id>
+11-28 19:20:48.905 13521 13540 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:20:48.911 13521 13539 D FirebaseCrashlytics: Sending report through Google DataTransport: <session-id>
+11-28 19:20:48.969 13521 13557 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-28 19:20:49.085 13521 13542 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:20:49.092 13521 13539 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:20:49.623 13521 13568 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:20:50.963 13521 13541 D FirebaseCrashlytics: Crashlytics report successfully enqueued to DataTransport: <session-id>
+11-28 19:20:50.984 13521 13537 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-28 19:20:51.796 13521 13557 I TRuntime.CctTransportBackend: Status Code: 200
+11-28 19:20:52.365 13521 13537 I TRuntime.CctTransportBackend: Status Code: 200
+11-28 19:21:14.115 13521 13541 V FirebaseCrashlytics: Persisting non-fatal event for session <session-id>
+11-28 19:21:22.725 13662 13662 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for com.example.week14_deployment_monitoring
+11-28 19:21:22.733 13662 13662 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:21:22.746 13662 13680 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:21:22.751 13662 13662 D FirebaseCrashlytics: Successfully configured exception handler.
+11-28 19:21:22.767 13662 13681 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:21:22.775 13662 13680 V FirebaseCrashlytics: Finalizing report for session <session-id>
+11-28 19:21:22.787 13662 13680 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:21:22.790 13662 13680 D FirebaseCrashlytics: Sending report through Google DataTransport: <session-id>
+11-28 19:21:22.831 13662 13691 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-28 19:21:24.823 13662 13683 D FirebaseCrashlytics: Crashlytics report successfully enqueued to DataTransport: <session-id>
+11-28 19:21:24.827 13662 13678 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-28 19:21:24.920 13662 13691 I TRuntime.CctTransportBackend: Status Code: 200
+11-28 19:21:25.866 13662 13681 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:21:25.868 13662 13681 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:21:26.488 13662 13723 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by API.
+11-28 19:21:26.809 13662 13678 I TRuntime.CctTransportBackend: Status Code: 200

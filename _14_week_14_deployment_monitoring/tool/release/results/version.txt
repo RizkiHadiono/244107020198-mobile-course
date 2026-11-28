@@ -1,0 +1,5 @@
+pubspec.yaml        : 1.2.0+3
+app_info.dart       : 1.2.0+3
+nama versi          : 1.2.0
+build number        : 3
+status              : COCOK

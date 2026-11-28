@@ -65,7 +65,7 @@ diserahkan ke penguji tidak memuatnya.
 | Token sesi | Rahasia. Tidak pernah dikirim ke mana pun selain penyimpanan terenkripsi lokal |
 | API key Gemini | Rahasia. Disimpan di `flutter_secure_storage` |
 | Lokasi perangkat | Tidak dibutuhkan untuk mengevaluasi rilis beta |
-| Identifier iklan | Tidak dipakai, dan sengaja tidak diaktifkan |
+| Identifier iklan | Aplikasi tidak pernah membacanya. Tetapi library Firebase Analytics tetap mendeklarasikan izin `com.google.android.gms.permission.AD_ID` di manifest, sehingga izin itu ikut masuk ke APK. Penghapusannya belum dilakukan dan tercatat di `langkah-berikutnya.md` |
 
 ---
 

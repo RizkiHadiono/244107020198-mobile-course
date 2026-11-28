@@ -115,15 +115,60 @@ if (!versionOk) {
 // ---------------------------------------------------------------------------
 
 const git = (...args) => run('git', args).stdout.trim();
+
+// Berkas bukti di tool/release/results/ dan screenshots/ ditulis oleh skrip
+// sendiri. Kalau ikut dihitung, hasilnya selalu "kotor" dan angkanya bergerak
+// setiap kali skrip dijalankan, sehingga tidak berguna sebagai bukti. Yang
+// dilaporkan adalah perubahan di luar folder bukti, yaitu kode dan dokumentasi.
+const EVIDENCE_PATHS = ['tool/release/results/', 'screenshots/'];
+const dirtyPaths = git('status', '--porcelain')
+  .split('\n')
+  .filter((line) => line.trim() !== '')
+  .filter((line) => !EVIDENCE_PATHS.some((dir) => line.includes(dir)));
+
+// Commit yang membangun artefak, bukan sekadar HEAD. Artefak dibangun dari
+// commit kode terakhir yang menyentuh lib, android, atau pubspec. Commit
+// sesudahnya hanya menambah berkas bukti, dan menyebutnya sebagai "commit
+// rilis" akan menyesatkan: kode yang ada di APK tidak berubah oleh commit itu.
+const SOURCE_PATHS = ['lib', 'android', 'pubspec.yaml'];
+const buildCommit = git('log', '-1', '--format=%H', '--', ...SOURCE_PATHS);
+const headCommit = git('rev-parse', 'HEAD');
+
 const commitLines = [
-  `commit penuh        : ${git('rev-parse', 'HEAD')}`,
-  `commit pendek       : ${git('rev-parse', '--short', 'HEAD')}`,
+  `commit rilis        : ${buildCommit}`,
+  `commit pendek       : ${buildCommit.slice(0, 7)}`,
+  `subjek              : ${git('log', '-1', '--format=%s', buildCommit)}`,
+  `waktu commit        : ${git('log', '-1', '--format=%cI', buildCommit)}`,
+  `tag pada commit     : ${git('tag', '--points-at', buildCommit) || '(belum ada)'}`,
   `cabang              : ${git('rev-parse', '--abbrev-ref', 'HEAD')}`,
-  `waktu commit        : ${git('log', '-1', '--format=%cI')}`,
-  `subjek              : ${git('log', '-1', '--format=%s')}`,
-  `tag pada commit     : ${git('tag', '--points-at', 'HEAD') || '(belum ada)'}`,
-  `status bersih       : ${git('status', '--porcelain') === '' ? 'ya' : 'tidak'}`,
+  `status bersih       : ${dirtyPaths.length === 0 ? 'ya' : 'tidak'}`,
 ];
+
+if (headCommit !== buildCommit) {
+  commitLines.push(
+    'catatan             : commit setelah commit rilis hanya menambah berkas',
+  );
+  commitLines.push(
+    '                      bukti, tidak mengubah kode yang dibangun',
+  );
+}
+
+if (dirtyPaths.length > 0) {
+  commitLines.push('berkas tidak bersih :');
+  for (const line of dirtyPaths) {
+    commitLines.push(`  ${line}`);
+  }
+  commitLines.push(
+    'perubahan kode      : ' +
+      dirtyPaths.filter(
+        (line) =>
+          line.includes('/lib/') ||
+          line.includes('/android/') ||
+          line.includes('/test/'),
+      ).length +
+      ' berkas di lib, android, atau test',
+  );
+}
 write('commit.txt', commitLines.join('\n') + '\n');
 log('\n' + commitLines.join('\n'));
 
@@ -269,7 +314,8 @@ const failedGates = gates.filter((gate) => gate.exitCode !== 0);
 const summary = {
   version: pubspecVersion,
   versionConsistent: versionOk,
-  commit: git('rev-parse', '--short', 'HEAD'),
+  commit: buildCommit.slice(0, 7),
+  headAtCollection: headCommit.slice(0, 7),
   gatesRun: gates.length,
   gatesFailed: failedGates.length,
   artifactsBuilt: artifacts.filter((a) => a.exists).length,
