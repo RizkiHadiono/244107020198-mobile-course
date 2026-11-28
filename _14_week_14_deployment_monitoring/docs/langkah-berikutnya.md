@@ -11,7 +11,7 @@ agar batas antara "sudah terbukti" dan "masih diasumsikan" tetap terlihat.
 | :--- | :--- |
 | Versi | `1.2.0+3` |
 | Tag | `v1.2.0-beta.1` |
-| Distribusi | Firebase App Distribution, grup `beta-testers` |
+| Distribusi | Firebase App Distribution, grup `beta-testers`, rilis `1fbv8cktj7ep8` |
 | Crashlytics | Terpasang, menerima error non-fatal dari build verifikasi |
 | Analytics | Satu event `beta_feedback_sent` |
 | Signing | masih debug keystore |
@@ -58,25 +58,36 @@ aapt2 dump permissions build/app/outputs/flutter-apk/app-release.apk \
 
 ### 3.3 Unggahan App Distribution di CI
 
-Saat ini unggahan dilakukan manual dari mesin pengembang. Untuk otomatis, perlu
-service account Firebase yang disimpan sebagai secret, lalu langkah berikut di
-workflow:
+Saat ini unggahan dilakukan manual dengan REST API dari mesin pengembang.
+`tool/release/distribution.mjs` sudah memuat seluruh urutannya, jadi yang
+kurang hanya kredensial. Untuk otomatis, perlu service account Firebase yang
+disimpan sebagai secret, lalu langkah berikut di workflow:
 
 ```yaml
 - name: Unggah ke App Distribution
   run: |
-    firebase appdistribution:distribute \
-      build/app/outputs/flutter-apk/app-release.apk \
-      --app "${{ secrets.FIREBASE_APP_ID }}" \
-      --groups beta-testers
+    node tool/release/distribution.mjs upload \
+      --group beta-testers \
+      --notes "Beta ${{ github.sha }}"
   env:
-    GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    FIREBASE_ACCESS_TOKEN: ${{ steps.auth.outputs.token }}
 ```
+
+Token dari `gcloud auth print-access-token` berumur pendek dan tidak cocok
+untuk CI. Yang dipakai di CI adalah service account dengan peran Firebase App
+Distribution Admin, dan tokennya dibuat lewat `google-github-actions/auth`.
 
 Belum dilakukan karena menambah rahasia baru ke repository, dan itu keputusan
 pemilik proyek, bukan keputusan otomatis.
 
-### 3.4 Uji crash fatal
+### 3.4 Bukti pemasangan oleh penguji
+
+Distribusi sudah terbukti sampai server, tetapi belum terbukti sampai
+perangkat penguji. Yang perlu ditambahkan: tangkapan layar dari halaman App
+Distribution di konsol yang menunjukkan `installationCount` lebih dari nol,
+atau tangkapan layar perangkat penguji setelah memasang dari tautan undangan.
+
+### 3.5 Uji crash fatal
 
 Praktikum ini memverifikasi error non-fatal. Crash fatal diuji dengan
 `FirebaseCrashlytics.instance.crash()`, yang menghentikan proses aplikasi.

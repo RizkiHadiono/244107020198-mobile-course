@@ -170,6 +170,14 @@ const JOBS = [
     title: 'Perbandingan isi biner APK beta dan build verifikasi',
     accent: '#e879f9',
   },
+  // Bukti distribusi. Isinya dibaca ulang dari server lewat
+  // `node tool/release/distribution.mjs verify`, bukan disalin dari catatan.
+  {
+    input: 'distribution.txt',
+    output: 'release-distribution.png',
+    title: 'Firebase App Distribution  -  rilis dan penguji',
+    accent: '#fb7185',
+  },
   {
     input: 'device.txt',
     output: 'device-test.png',

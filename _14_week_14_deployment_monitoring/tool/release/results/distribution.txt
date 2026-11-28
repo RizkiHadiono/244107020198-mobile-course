@@ -1,0 +1,35 @@
+DISTRIBUSI KE FIREBASE APP DISTRIBUTION
+
+proyek         : campus-notify-4a9ca (1000454076185)
+app id         : 1:1000454076185:android:d3a70dc1027e4d6bbaf788
+package        : com.example.week14_deployment_monitoring
+
+RILIS
+  nama         : projects/1000454076185/apps/1:1000454076185:android:d3a70dc1027e4d6bbaf788/releases/1fbv8cktj7ep8
+  versi        : 1.2.0+3
+  jenis biner  : APK
+  dibuat       : 2026-11-28T18:03:08.142541Z
+  kedaluwarsa  : 2027-04-27T18:03:08.142541Z
+
+CATATAN RILIS
+  Kandidat beta 1.2.0+3. Alur utama: masuk, buat catatan, cari, hapus.
+  Umpan balik lewat menu Kirim umpan balik; teksnya disimpan di perangkat,
+  hanya panjangnya yang dikirim.
+
+TAUTAN
+  konsol       : https://console.firebase.google.com/project/campus-notify-4a9ca/appdistribution/app/android:com.example.week14_deployment_monitoring/releases/1fbv8cktj7ep8
+  penguji      : https://appdistribution.firebase.google.com/testerapps/1:1000454076185:android:d3a70dc1027e4d6bbaf788/releases/1fbv8cktj7ep8
+
+GRUP PENGUJI
+  beta-testers     Beta Testers  rilis: 1
+
+PENGUJI TERDAFTAR
+  rizkihadiono2@gmail.com          aktivitas terakhir: 2026-11-28T18:03:56.586230Z
+
+Cara membaca:
+  "rilis: 1" pada grup       rilis ini sudah didistribusikan ke grup itu
+  "aktivitas terakhir"       waktu undangan atau pembukaan terakhir oleh penguji
+  "tautan konsol"            halaman rilis di Firebase Console
+  "tautan penguji"           halaman pemasangan untuk penguji
+
+Token akses tidak disimpan dan tidak tercetak di berkas ini.

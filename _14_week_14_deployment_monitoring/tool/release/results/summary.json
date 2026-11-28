@@ -2,9 +2,9 @@
   "version": "1.2.0+3",
   "versionConsistent": true,
   "commit": "c30a7a9",
-  "headAtCollection": "f5700cd",
+  "headAtCollection": "7c0b631",
   "gatesRun": 3,
   "gatesFailed": 0,
   "artifactsBuilt": 2,
-  "collectedAt": "2026-11-28T17:35:57.227Z"
+  "collectedAt": "2026-11-28T18:09:05.938Z"
 }

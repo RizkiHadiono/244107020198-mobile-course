@@ -3,18 +3,18 @@
     "name": "format",
     "command": "dart format --output=none --set-exit-if-changed .",
     "exitCode": 0,
-    "durationSeconds": 5.2
+    "durationSeconds": 2.5
   },
   {
     "name": "analyze",
     "command": "flutter analyze --fatal-infos",
     "exitCode": 0,
-    "durationSeconds": 89
+    "durationSeconds": 57.3
   },
   {
     "name": "test",
     "command": "flutter test",
     "exitCode": 0,
-    "durationSeconds": 21.7
+    "durationSeconds": 14.7
   }
 ]

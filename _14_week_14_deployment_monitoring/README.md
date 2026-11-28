@@ -30,7 +30,7 @@ Pekerjaan yang dilakukan:
 | Ketentuan codelab | Implementasi | Bukti |
 | :--- | :--- | :--- |
 | Kandidat beta dengan versi, build, commit, AAB, hasil pemeriksaan | `pubspec.yaml` versi `1.2.0+3`, AAB release, `tool/release/results/` | `release-version.png`, `release-commit.png`, `release-artifacts.png` |
-| Distribusi ke Internal testing atau App Distribution dan uji perangkat | Firebase App Distribution, grup tester, instalasi lewat adb | `release-distribution.png`, `test-*.png` |
+| Distribusi ke Internal testing atau App Distribution dan uji perangkat | Firebase App Distribution: rilis `1fbv8cktj7ep8`, grup `beta-testers`, 1 penguji. Instalasi uji lewat adb | `release-distribution.png`, `test-*.png` |
 | Crashlytics dan satu event Analytics non-sensitif, verifikasi dashboard | `recordFlutterFatalError`, `PlatformDispatcher.onError`, event `beta_feedback_sent` | `telemetry-crashlytics.png`, `telemetry-analytics.png` |
 | `docs/release-report.md` | Laporan lengkap 10 bagian | [`docs/release-report.md`](docs/release-report.md) |
 | Catat penggunaan AI, konteks log yang disamarkan, cara verifikasi | Bagian 9 laporan | [`docs/release-report.md`](docs/release-report.md) |
@@ -70,6 +70,7 @@ _14_week_14_deployment_monitoring/
 │   ├── collect.mjs                         # kumpulkan bukti ke results/
 │   ├── sanitize.mjs                        # samarkan penanda perangkat pada log
 │   ├── compare-apk.mjs                     # bandingkan isi biner dua build
+│   ├── distribution.mjs                    # unggah dan baca bukti App Distribution
 │   ├── render.mjs                          # render bukti teks menjadi PNG
 │   └── screenshots.mjs                     # perkecil tangkapan layar perangkat
 ├── docs/

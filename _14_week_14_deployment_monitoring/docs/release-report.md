@@ -42,13 +42,15 @@ yang benar-benar dapat diperiksa, bukan ke pernyataan bahwa pekerjaan selesai.
 | Kriteria | Cara dibuktikan | Status |
 | :--- | :--- | :--- |
 | Kandidat beta dengan versi, build number, commit, AAB, dan hasil pemeriksaan | `tool/release/results/version.txt`, `commit.txt`, `gates.json`, `artifacts.json` | Terpenuhi |
-| Distribusi ke penguji dan uji pada perangkat | Firebase App Distribution, lalu instalasi dan pengujian pada emulator | Terpenuhi sebagian, lihat bagian 4 |
+| Distribusi ke penguji dan uji pada perangkat | Firebase App Distribution: rilis `1fbv8cktj7ep8`, grup `beta-testers`, 1 penguji. Lalu instalasi dan pengujian pada emulator | Terpenuhi, dengan satu batas di bagian 4.4 |
 | Crashlytics menerima laporan | Rantai `adb logcat` sampai `Status Code: 200` dari server Crashlytics | Terpenuhi |
 | Satu event Analytics non-sensitif | Event `beta_feedback_sent` pada log `FA-SVC`, tanpa teks yang diketik penguji | Terpenuhi |
 | `docs/release-report.md` berisi bukti, temuan, dampak, keputusan, langkah berikutnya | Dokumen ini | Terpenuhi |
 
-Kata "terpenuhi sebagian" pada baris distribusi bukan kehati-hatian berlebihan.
-Alasannya dijelaskan apa adanya di bagian 4.
+Kata "dengan satu batas" pada baris distribusi bukan kehati-hatian berlebihan.
+Server membuktikan rilis terkirim ke grup, tetapi belum ada bukti penguji
+membuka undangan dan memasang dari tautan itu. Alasannya dijelaskan apa adanya
+di bagian 4.4.
 
 ---
 
@@ -125,7 +127,89 @@ bagian 8 dan sudah dicatat di `docs/langkah-berikutnya.md`.
 
 ## 4. Distribusi ke penguji
 
-Bagian ini akan diisi setelah unggahan ke Firebase App Distribution dijalankan.
+Rilis diunggah ke Firebase App Distribution lewat REST API resmi, bukan lewat
+`firebase appdistribution:distribute`. Alasannya praktis: CLI Firebase
+memerlukan login interaktif yang membuka peramban, dan alur itu tidak dapat
+diselesaikan di mesin ini. REST API memberi hasil yang sama, dan justru lebih
+baik untuk bukti karena setiap respons dapat disimpan apa adanya.
+
+<img src="../screenshots/release-distribution.png" width="760" alt="Bukti distribusi Firebase App Distribution">
+
+### 4.1 Yang tercatat di server
+
+Isi tabel ini dibaca ulang dari server lewat `distribution.mjs verify`, bukan
+disalin dari catatan pengembang. Perbedaannya penting: catatan dapat keliru,
+respons server tidak.
+
+| Hal | Nilai |
+| :--- | :--- |
+| Proyek | `campus-notify-4a9ca` (`1000454076185`) |
+| App ID | `1:1000454076185:android:d3a70dc1027e4d6bbaf788` |
+| ID rilis | `1fbv8cktj7ep8` |
+| Versi | `1.2.0+3` |
+| Jenis biner | APK |
+| Dibuat | 2026-11-28 18:03:08 UTC |
+| Kedaluwarsa | 2027-04-27 18:03:08 UTC |
+| Grup | `beta-testers`, `releaseCount: 1` |
+| Penguji | `rizkihadiono2@gmail.com` |
+
+### 4.2 Urutan pemanggilan
+
+Distribusi tidak terjadi dalam satu perintah. Empat panggilan berurutan, dan
+setiap langkah dapat gagal sendiri:
+
+| # | Panggilan | Hasil |
+| ---: | :--- | :--- |
+| 1 | `POST /v1/projects/{n}/groups` | Grup `beta-testers` dibuat |
+| 2 | `POST /upload/v1/.../releases:upload` | Operation dengan ID sama dengan sha256 APK |
+| 3 | `PATCH /v1/{release}?updateMask=releaseNotes.text` | Catatan rilis tersimpan |
+| 4 | `POST /v1/{release}:distribute` | Rilis dikirim ke grup dan penguji |
+
+Langkah 2 menarik untuk dicatat. ID operation yang dikembalikan server adalah
+`979ea25b65e4989cb377cb02fd8124ac100baae17b13a04d871d446aa9ab361c`, yaitu
+sha256 APK yang dibangun di bagian 3.2. Artinya berkas yang diterima server
+sama persis dengan berkas yang diuji, dan kesamaan itu dibuktikan oleh server,
+bukan oleh pencatatan lokal.
+
+### 4.3 Kendala yang ditemui
+
+Tiga hal menghambat, dan semuanya perlu dicatat karena memengaruhi cara bukti
+ini diperoleh.
+
+**Pertama, login CLI tidak dapat diselesaikan.** `firebase login` mencetak
+tautan yang terikat pada proses yang mencetaknya. Proses itu berakhir sebelum
+kode sempat dimasukkan, sehingga server menjawab `Unable to verify client`.
+Percobaan berikutnya juga gagal karena tautan yang sama tidak dapat dipakai
+ulang.
+
+**Kedua, token dari Cloud Shell memerlukan quota project.** Panggilan pertama
+ditolak dengan `403 SERVICE_DISABLED`, walaupun API-nya sudah aktif. Pesan
+galatnya menyebut quota project yang tidak disetel. Penyebabnya, token dari
+`gcloud auth print-access-token` tidak membawa penanda proyek penagihan kuota.
+Menambahkan header `x-goog-user-project: campus-notify-4a9ca` menyelesaikannya.
+Tanpa membaca pesan galat itu dengan teliti, kendalanya mudah disalahartikan
+sebagai masalah izin.
+
+**Ketiga, `groups:batchJoin` ditolak `404`** walaupun grupnya ada dan dapat
+dibaca dengan `GET` pada detik yang sama. Karena itu penambahan penguji
+dilakukan lewat `testerEmails` pada panggilan `distribute`, dan hasilnya
+terbukti benar: daftar penguji proyek memuat alamat tersebut dengan
+`lastActivityTime` sesaat setelah distribusi.
+
+### 4.4 Batas bukti ini
+
+Yang dibuktikan oleh respons server: rilis ada, versinya benar, dan rilis itu
+terdistribusi ke grup `beta-testers` yang berisi satu penguji.
+
+Yang **tidak** dibuktikan: bahwa penguji membuka undangan dan memasang
+aplikasi dari App Distribution. Untuk itu perlu tangkapan layar dari perangkat
+penguji atau dari halaman App Distribution di konsol. Pengujian pada bagian 5
+dilakukan dengan memasang APK yang sama lewat `adb`, bukan lewat tautan
+undangan.
+
+Perbedaan itu bukan hal kecil. Uji perangkat membuktikan aplikasi berjalan,
+sedangkan distribusi membuktikan aplikasi sampai ke tangan penguji. Keduanya
+terpisah, dan laporan ini tidak menyatukan keduanya menjadi satu klaim.
 
 ---
 
@@ -294,6 +378,7 @@ yang mengidentifikasi orang.
 | 5 | Crash fatal belum diuji | Catatan di `langkah-berikutnya.md` | Jalur pelaporan crash fatal belum terbukti bekerja pada build ini |
 | 6 | Belum ada App Check | `langkah-berikutnya.md` | Siapa pun yang memegang `google-services.json` dapat mengirim event ke proyek yang sama |
 | 7 | Keyboard menutupi tombol masuk pada layar kecil | Pengamatan saat pengujian | Pengguna harus menutup keyboard lebih dulu. Bukan kegagalan fungsi, tetapi mengurangi kenyamanan |
+| 8 | Penguji belum membuka undangan App Distribution | `lastActivityTime` hanya mencatat undangan dibuat, bukan aplikasi terpasang | Rantai distribusi belum terbukti sampai ke perangkat penguji. Lihat bagian 4.4 |
 
 Temuan 1 sampai 3 baru terlihat karena bukti diperiksa pada tingkat artefak dan
 log, bukan hanya dari tampilan aplikasi. Ketiganya tidak akan muncul dari
@@ -403,8 +488,9 @@ benar.
 | Crash fatal belum diuji | Yang terbukti hanya jalur error non-fatal |
 | Stack trace belum tersimbolkan | Laporan masuk, tetapi belum dapat dibaca sebagai nama fungsi |
 | Signing masih debug | Jalur Play Console belum terbuka |
-| Tidak ada tangkapan layar dashboard Firebase | Bukti penerimaan memakai log `adb` sampai `Status Code: 200`, yang membuktikan server menerima, tetapi tidak menampilkan isi dashboard |
+| Tidak ada tangkapan layar dashboard Firebase | Bukti penerimaan memakai log `adb` sampai `Status Code: 200`, yang membuktikan server menerima, tetapi tidak menampilkan isi dashboard. Bukti distribusi memakai respons REST API, juga bukan tangkapan layar |
 | App Check belum aktif | Permintaan ke Firebase belum diverifikasi berasal dari aplikasi asli |
+| Penguji belum memasang dari tautan App Distribution | Rilis terdistribusi, tetapi pemasangan pada pengujian memakai `adb` dengan APK yang sama |
 
 Baris kelima perlu penjelasan. Dashboard Crashlytics dan Analytics tidak
 ditangkap layarnya, karena hal itu memerlukan sesi peramban pemilik proyek.
@@ -444,6 +530,7 @@ dapat berjalan paralel.
 | `tool/release/results/artifacts.json` | Ukuran dan sha256 AAB serta APK |
 | `tool/release/results/manifest.txt` | Keluaran `aapt2 dump badging` |
 | `tool/release/results/apk-compare.txt` | Perbandingan string `libapp.so` dua build |
+| `tool/release/results/distribution.txt` | Rilis, grup, dan penguji yang dibaca dari server |
 | `tool/release/results/crashlytics.clean.txt` | Log Crashlytics setelah disamarkan |
 | `tool/release/results/analytics.clean.txt` | Log Analytics build verifikasi setelah disamarkan |
 | `tool/release/results/analytics-beta.clean.txt` | Log Analytics build beta setelah disamarkan |
@@ -458,4 +545,7 @@ node tool/release/sanitize.mjs
 node tool/release/compare-apk.mjs <beta.apk> <verify.apk>
 node tool/release/render.mjs
 node tool/release/screenshots.mjs
+
+# Bukti distribusi dibaca ulang dari server, bukan dari catatan lokal
+FIREBASE_ACCESS_TOKEN=<token> node tool/release/distribution.mjs verify
 ```
